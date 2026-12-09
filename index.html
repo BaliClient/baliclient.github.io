@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bali · Fabric utility mod for anarchy servers</title>
+  <meta name="description" content="Bali is a Fabric utility client for Minecraft 1.21.11, built for 2b2t and other anarchy servers running the Grim anticheat. $15, bought on Discord.">
+  <meta property="og:title" content="Bali">
+  <meta property="og:description" content="Fabric utility client for 2b2t and other anarchy servers. Crystal PvP, elytra combat and stash hunting, built to pass Grim. $15.">
+  <meta name="theme-color" content="#07080b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <div class="bg-grid"></div>
+    <div class="bg-grid lit" id="bgLit"></div>
+  </div>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Bali home">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" style="stop-color: var(--accent)"/>
+              <stop offset="1" style="stop-color: var(--accent-2)"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#lg)"/>
+          <path d="M9.5 16.5a6.5 6.5 0 0 1 13 0Z" fill="#07080b" opacity=".85"/>
+          <path d="M6 20.5c2.5-1.8 5-1.8 7.5 0s5 1.8 7.5 0 3.5-1.8 5 0M8.5 25c2-1.4 4-1.4 6 0s4 1.4 6 0" fill="none" stroke="#07080b" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+        </svg>
+        <span>bali</span>
+      </a>
+      <nav class="links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#modules">Modules</a>
+        <a href="#buy">Pricing</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#buy">Buy · $15</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <a class="badge" href="#buy">
+            <span class="pulse"></span>v1.1.1 · Minecraft 1.21.11 · Fabric
+          </a>
+          <h1>Anarchy PvP,<br><span class="grad" id="scramble">Grim-legit.</span></h1>
+          <p class="lead">
+            Bali is a Fabric utility client for 2b2t and other anarchy servers.
+            Crystal PvP, elytra combat and stash hunting, with every rotation, click and placement
+            sent the way Grim expects.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#buy">
+              Get Bali · $15
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#modules">See the modules</a>
+          </div>
+          <p class="meta">
+            <span><b>$15</b> via Discord</span>
+            <span><b data-total>78</b> modules</span>
+            <span><kbd>Right Shift</kbd> opens the menu</span>
+          </p>
+        </div>
+
+        <div class="hero-visual" id="tilt">
+          <div class="screen" aria-label="Bali's in-game HUD (animated preview)" role="img">
+            <div class="sky"></div>
+            <div class="floor"></div>
+            <div class="hud-wm">Bali <span>1.1.1</span></div>
+            <ul class="arraylist" id="heroList"></ul>
+            <div class="crosshair"></div>
+            <div class="hud-coords">XYZ <b id="xyz">0 0 0</b> [<b id="nether">0 0</b>]</div>
+            <ul class="hud-info">
+              <li>Totems <b id="totems">12</b></li>
+              <li>TPS <b id="tps">19.9</b></li>
+              <li>Ping <b id="ping">48ms</b></li>
+              <li>FPS <b id="fps">240</b></li>
+            </ul>
+            <div class="hotbar" aria-hidden="true">
+              <span><i class="it sword"></i></span>
+              <span class="sel"><i class="it crystal"></i></span>
+              <span><i class="it obsidian"></i></span>
+              <span><i class="it pick"></i></span>
+              <span><i class="it gapple"></i></span>
+              <span><i class="it pearl"></i></span>
+              <span><i class="it xp"></i></span>
+              <span><i class="it rocket"></i></span>
+              <span><i class="it totem"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#features" aria-label="Scroll to features"><span></span></a>
+    </section>
+
+    <section class="stats reveal" aria-label="Bali at a glance">
+      <div><b data-count="78" data-total>78</b><span>modules</span></div>
+      <div><b data-count="6">6</b><span>categories</span></div>
+      <div><b>1.21.11</b><span>Minecraft</span></div>
+      <div><b>$15</b><span>every module</span></div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head reveal">
+        <p class="eyebrow">Why Bali</p>
+        <h2>Made for the fights that actually happen</h2>
+        <p>Modules are tuned against recordings of real 2b2t fights and tested in a running world before they ship.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card wide reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg></div>
+          <h3>Grim-legit by design</h3>
+          <p>One rotation per tick through a single rotation manager, movement fixed to the keys you actually send,
+            strict-direction placements at real reach. Modules share the tick by priority instead of fighting over it,
+            so staying alive always comes before attacking.</p>
+          <div class="chips"><button class="chip" data-find="Rotations">Rotations</button><button class="chip" data-find="PvP">PvP</button><button class="chip" data-find="Recorder">Recorder</button></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="m12 2.5 6.5 9.5-6.5 9.5L5.5 12 12 2.5Z"/><path d="M5.5 12h13"/></svg></div>
+          <h3>AutoCrystal</h3>
+          <p>Damage maths that accounts for what the server hides, hurt-time sync so hits land, and a break the moment a crystal spawns.</p>
+          <div class="chips"><button class="chip" data-find="AutoCrystal">AutoCrystal</button></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 13c3-1 6-4.5 9-9 3 4.5 6 8 9 9"/><path d="M12 4v16"/><path d="m8.5 17 3.5 3 3.5-3"/></svg></div>
+          <h3>Elytra combat</h3>
+          <p>Mace dives with a timed chestplate swap, formation flight beside a flying target, midair crystals, or a bot that runs the whole air fight.</p>
+          <div class="chips"><button class="chip" data-find="ElytraMace">ElytraMace</button><button class="chip" data-find="ElytraAura">ElytraAura</button><button class="chip" data-find="AirCrystal">AirCrystal</button><button class="chip" data-find="ElytraPvPBot">ElytraPvPBot</button></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14.5 4.5c2.5-.6 4.5 0 6 1.5-3.5-.5-6 .5-8.5 3"/><path d="m12 9-8.5 8.5a1.5 1.5 0 0 0 2 2L14 11"/><path d="M9.5 6.5c.6-2.5 2.8-4 5-4"/></svg></div>
+          <h3>AutoMine + PacketMine</h3>
+          <p>Click a block once and it mines in the background. AutoMine cities surrounded players and digs out phased ones, with the crystal going off the tick the block breaks.</p>
+          <div class="chips"><button class="chip" data-find="AutoMine">AutoMine</button><button class="chip" data-find="PacketMine">PacketMine</button></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h16M4 15h16"/></svg></div>
+          <h3>Defense that holds</h3>
+          <p>A surround that only places once you've settled, an anti-piston cover that goes up before a drive-by lands, and answers to mace dives.</p>
+          <div class="chips"><button class="chip" data-find="Surround">Surround</button><button class="chip" data-find="AntiPiston">AntiPiston</button><button class="chip" data-find="AntiMace">AntiMace</button></div>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></div>
+          <h3>ElytraFly + StashFinderBot</h3>
+          <p>Bounce, Boost and Pitch40 flight, plus a bot that flies the map on rockets and flags chunks that may hold a stash.</p>
+          <div class="chips"><button class="chip" data-find="ElytraFly">ElytraFly</button><button class="chip" data-find="StashFinderBot">StashFinderBot</button></div>
+        </article>
+
+        <article class="card wide reveal">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h10M4 15h13M4 20h7"/></svg></div>
+          <h3>See exactly why</h3>
+          <p>The Recorder logs packets, setbacks and every module decision to <code>bali/logs</code>. When something flags or a crystal doesn't pop, the log says why.</p>
+          <pre class="log" aria-hidden="true"><span class="t">t=43</span> <span class="k">[AMINE]</span> crystal on break: hit right after the break
+<span class="t">t=43</span> <span class="k">[PMINE]</span> finish after 43 ticks (progress 1.00)
+<span class="t">t=45</span> <span class="k">[IN]</span>    HURT enemy by=player_explosion</pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="section-head reveal">
+        <p class="eyebrow">Click GUI</p>
+        <h2>Every module, one click away</h2>
+        <p>Bali's menu, rebuilt for the browser. Click a module to turn it on, hover to see what it does, type to search.
+          Pick an accent: in game it's a setting too.</p>
+      </div>
+
+      <div class="gui reveal" id="gui">
+        <div class="gui-top">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="guiSearch" type="search" placeholder="Search modules" autocomplete="off" spellcheck="false" aria-label="Search modules">
+          </label>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent color"></div>
+        </div>
+        <div class="gui-body">
+          <div class="gui-panels" id="guiPanels"></div>
+          <ul class="arraylist gui-array" id="guiList" aria-label="Enabled modules"></ul>
+        </div>
+        <div class="gui-desc" id="guiDesc" aria-live="polite">Hover a module to see what it does</div>
+      </div>
+    </section>
+
+    <section class="section" id="buy">
+      <div class="section-head reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2>Every module for $15</h2>
+      </div>
+      <div class="price-card reveal">
+        <p class="price-name">Bali</p>
+        <p class="price"><span class="cur">$</span>15</p>
+        <p class="sub">Minecraft 1.21.11 · Fabric</p>
+        <ul class="price-list">
+          <li>All <b data-total>78</b> modules</li>
+          <li>Crystal PvP, elytra combat and stash hunting</li>
+          <li>Rotations, clicks and placements sent the way Grim expects</li>
+          <li>Fabric Loader 0.20+ · Fabric API · Java 21+</li>
+        </ul>
+        <div class="buy-how">
+          <p class="dc-caption">DM me to buy</p>
+          <a class="dc-status" href="https://discord.com/users/679482307161489431" target="_blank" rel="noopener" aria-label="lucedrop on Discord">
+            <img src="https://statusbanner.com/banner/minimal-dark/679482307161489431.svg?compact=1&amp;showUsername=1" alt="Discord status" width="565" height="119" loading="lazy">
+          </a>
+          <a class="dc-btn" href="https://discord.com/users/679482307161489431" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.89 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .12c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42Z"/></svg>
+            Message on Discord
+          </a>
+          <p class="fine">We sort out payment there, then you get the jar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="section-head reveal">
+        <p class="eyebrow">Install</p>
+        <h2>Up and running in a minute</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">1</span>
+          <h3>Install Fabric</h3>
+          <p>Run the <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric installer</a> and pick Minecraft 1.21.11. Bali needs Java 21 or newer.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">2</span>
+          <h3>Add the mods</h3>
+          <p>Put <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> and the Bali jar you got after buying in your <code>.minecraft/mods</code> folder.</p>
+        </div>
+        <div class="step reveal">
+          <span class="num">3</span>
+          <h3>Play</h3>
+          <p>Launch the Fabric profile and press <kbd>Right Shift</kbd>. Commands start with a dot: <code>.help</code> lists them.</p>
+        </div>
+      </div>
+      <div class="download reveal">
+        <div>
+          <p class="file">bali-client-1.1.1.jar</p>
+          <p class="sub">Minecraft 1.21.11 · Fabric Loader 0.20+ · Java 21+</p>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary" href="#buy">Buy · $15</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="brand small">bali</span>
+      <p>© 2026 Bali · <a href="#buy">Buy on Discord</a></p>
+      <p class="fine">Not affiliated with Mojang or Microsoft. Use it on servers that allow it.</p>
+    </div>
+  </footer>
+
+  <script src="modules.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
