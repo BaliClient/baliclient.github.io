@@ -300,10 +300,6 @@ window.BALI_MODULES = [
     "desc": "Chat message when players log in or out"
    },
    {
-    "name": "Notifications",
-    "desc": "Miscellaneous notifications for world events"
-   },
-   {
     "name": "PopCounter",
     "desc": "Announces totem pops in chat"
    },
@@ -327,6 +323,10 @@ window.BALI_MODULES = [
    {
     "name": "HUD",
     "desc": "On-screen info"
+   },
+   {
+    "name": "Notifications",
+    "desc": "On-screen totem pop alerts"
    },
    {
     "name": "PvP",
