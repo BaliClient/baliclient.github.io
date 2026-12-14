@@ -71,7 +71,7 @@
           </div>
           <p class="meta">
             <span><b>$15</b> via Discord</span>
-            <span><b data-total>78</b> modules</span>
+            <span><b data-total>80</b> modules</span>
             <span><kbd>Right Shift</kbd> opens the menu</span>
           </p>
         </div>
@@ -108,7 +108,7 @@
     </section>
 
     <section class="stats reveal" aria-label="Bali at a glance">
-      <div><b data-count="78" data-total>78</b><span>modules</span></div>
+      <div><b data-count="80" data-total>80</b><span>modules</span></div>
       <div><b data-count="6">6</b><span>categories</span></div>
       <div><b>1.21.11</b><span>Minecraft</span></div>
       <div><b>$15</b><span>every module</span></div>
@@ -181,8 +181,9 @@
       <div class="section-head reveal">
         <p class="eyebrow">Click GUI</p>
         <h2>Every module, one click away</h2>
-        <p>Bali's menu, rebuilt for the browser. Click a module to turn it on, hover to see what it does, type to search.
-          Pick an accent: in game it's a setting too.</p>
+        <p>Bali's menu, rebuilt for the browser with every module's real settings. Click a module or right click it to
+          open its settings, flip its switch to turn it on, type to search. Three styles, like in game: in Panels and
+          Legacy, left click toggles and right click opens settings. Try ClickGUI &rsaquo; RGB.</p>
       </div>
 
       <div class="gui reveal" id="gui">
@@ -191,13 +192,18 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
             <input id="guiSearch" type="search" placeholder="Search modules" autocomplete="off" spellcheck="false" aria-label="Search modules">
           </label>
-          <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent color"></div>
+          <div class="gui-tools">
+            <div class="seg" id="styleSwitch" role="radiogroup" aria-label="ClickGUI style">
+              <button type="button" role="radio" data-style="Modern">Modern</button><button type="button" role="radio" data-style="Panels">Panels</button><button type="button" role="radio" data-style="Legacy">Legacy</button>
+            </div>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Accent color"></div>
+          </div>
         </div>
         <div class="gui-body">
-          <div class="gui-panels" id="guiPanels"></div>
+          <div class="gui-view" id="guiView"></div>
           <ul class="arraylist gui-array" id="guiList" aria-label="Enabled modules"></ul>
         </div>
-        <div class="gui-desc" id="guiDesc" aria-live="polite">Hover a module to see what it does</div>
+        <div class="gui-desc" id="guiDesc" aria-live="polite">Hover a module or a setting to see what it does</div>
       </div>
     </section>
 
@@ -211,7 +217,7 @@
         <p class="price"><span class="cur">$</span>15</p>
         <p class="sub">Minecraft 1.21.11 · Fabric</p>
         <ul class="price-list">
-          <li>All <b data-total>78</b> modules</li>
+          <li>All <b data-total>80</b> modules</li>
           <li>Crystal PvP, elytra combat and stash hunting</li>
           <li>Rotations, clicks and placements sent the way Grim expects</li>
           <li>Fabric Loader 0.20+ · Fabric API · Java 21+</li>
